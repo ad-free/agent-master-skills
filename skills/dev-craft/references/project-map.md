@@ -30,7 +30,11 @@ Owner decisions and hard-to-reverse choices. Do not undo one without asking; add
 
 ## Ideas and follow-ups
 
-Noticed during a task, not done. The input for "what should we build or fix next".
+Only what the task could not settle: a product decision for the owner, work outside the write scope, or a new
+feature idea. Bugs found during a task are fixed in that task, with a test, not listed here.
 
-- <YYYY-MM-DD> <area>: <issue or idea>. Evidence: <path:line, test, or observation>.
+- <YYYY-MM-DD> <area>: <issue or idea>. Needs: <owner decision | write scope | new task>. Evidence: <path:line, test, or observation>.
 ```
+
+A bug, gap or missing test found while working is fixed in the same task, with a test, unless fixing it needs a
+product decision, is destructive, or is outside the write scope. Only those go under Ideas, each saying which.

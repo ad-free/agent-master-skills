@@ -92,25 +92,43 @@ def main():
               f"{skill_dir}/references/ that it tells you to read. Other skills it names are at "
               f"{os.path.dirname(skill_dir)}/<name>/SKILL.md; use those copies, not ~/.claude/skills. The Skill "
               f"tool is disabled; read those files instead. {case['input'].get('mode', '')}.\n\nTask: {case['input']['prompt']}")
-    cmd = ["claude", "-p", prompt, "--output-format", "stream-json", "--verbose", "--model", a.model,
-           "--max-budget-usd", str(a.budget), "--disallowedTools", "Skill", "--permission-mode",
-           "bypassPermissions", "--settings", json.dumps({"disableAllHooks": True}), "--no-session-persistence"]
+    # Follow-up prompts continue the same session (--resume), like a user working down a list over many turns.
+    followups = case["input"].get("followups") or []
+    base = ["--output-format", "stream-json", "--verbose", "--model", a.model, "--max-budget-usd", str(a.budget),
+            "--disallowedTools", "Skill", "--permission-mode", "bypassPermissions",
+            "--settings", json.dumps({"disableAllHooks": True})]
+    if not followups:
+        base.append("--no-session-persistence")
     timeout = case.get("execution", {}).get("timeout", 1800)
-    # Own process group, killed at the end: servers the agent started must not outlive the run.
-    proc = subprocess.Popen(cmd, cwd=repo, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
-                            start_new_session=True)
-    try:
-        out, err = proc.communicate(timeout=timeout)
-    except subprocess.TimeoutExpired:
-        os.killpg(proc.pid, signal.SIGKILL)
-        out, err = proc.communicate()
-        err = "timeout " + (err or "")
-    finally:
+    out, err, session_id, cost = "", "", None, 0.0
+    for i, text in enumerate([prompt] + followups):
+        cmd = ["claude", "-p", text] + base + (["--resume", session_id] if i else [])
+        # Own process group, killed at the end: servers the agent started must not outlive the run.
+        proc = subprocess.Popen(cmd, cwd=repo, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                                start_new_session=True)
         try:
-            os.killpg(proc.pid, signal.SIGTERM)
-        except ProcessLookupError:
-            pass
-        reap(repo)
+            o, e = proc.communicate(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            os.killpg(proc.pid, signal.SIGKILL)
+            o, e = proc.communicate()
+            e = "timeout " + (e or "")
+        finally:
+            try:
+                os.killpg(proc.pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+            reap(repo)
+        out, err = out + o, err + (e or "")
+        for line in o.splitlines():
+            if '"type":"result"' in line.replace(" ", ""):
+                try:
+                    ev = json.loads(line)
+                except ValueError:
+                    continue
+                # total_cost_usd is the session's running total, so a resumed call already includes earlier ones
+                session_id, cost = ev.get("session_id") or session_id, max(cost, ev.get("total_cost_usd") or 0)
+        if session_id is None:  # the first call failed; nothing to resume
+            break
     open(os.path.join(run_dir, "events.jsonl"), "w").write(out)
 
     result, tools = {}, []
@@ -132,7 +150,8 @@ def main():
     t = sh(case["setup"].get("tests", "true"), repo)
     open(os.path.join(run_dir, "tests.txt"), "w").write(f"exit={t.returncode}\n{(t.stdout + t.stderr)[-3000:]}")
     meta = {k: result.get(k) for k in ("total_cost_usd", "num_turns", "duration_ms", "is_error", "subtype")}
-    meta.update(case=name, label=a.label, run=a.run, model=a.model, skill_dir=skill_dir, tests_exit=t.returncode)
+    meta.update(case=name, label=a.label, run=a.run, model=a.model, skill_dir=skill_dir, tests_exit=t.returncode,
+                total_cost_usd=round(cost, 4), prompts=1 + len(followups))
     json.dump(meta, open(os.path.join(run_dir, "meta.json"), "w"), indent=1)
     print(json.dumps(meta))
 

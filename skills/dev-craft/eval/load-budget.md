@@ -86,3 +86,29 @@ Runner `run_behavior.py`, Sonnet, headless; 7 runs, $2.05 total ($0.29 average).
 
 Runner fix: a `system`/`permission_denied` event carries `message` as a string, which crashed the tool-list
 parse after a finished run (t16 after-2).
+
+## Round 5: task lists and found bugs (2026-11-29)
+
+Evidence: 3 large armorify sessions (12-22 prompts, a list of tasks each, a migration and an owner-only endpoint
+among them) loaded dev-craft once, showed no `Risk flag:` line and dispatched no subagent. "Fix issues found during
+the task" was learned separately in two projects (hansa 2026-11-04, armorify 2026-11-20).
+Change: `SKILL.md` §3 "Task list" (one line per task with tier and risk flag, one progress table with a Verifier
+column) and §2 (bugs found inside the write scope are fixed in the task; headless, the safer reversible default
+applies, and for data access that is the narrower access). `project-map.md` Ideas holds open items only.
+Load +11 lines per scenario (Standard bug fix 498 -> 509; `SKILL.md` 1325 -> 1506 words). Runner `run_behavior.py`, Sonnet, headless; 8 runs,
+$3.31 total.
+
+| Case | Before (master) | After | Note |
+|---|---|---|---|
+| t18 task list | 4/10 (2 runs) | 10/10 (2 runs, final text) | first wording 8/10: both runs called the read leak "a product decision" and left it; the headless default clause fixed it. Fix pinned: removing the owner check fails 3 tests in both runs |
+| t17 map created (regression) | - | 6/6 (2 runs) | Ideas lines now carry `Needs: owner decision` |
+
+Not reproduced: master dispatched `verifier` in both t18 runs, so the missing dispatch in real long sessions is not
+caught by a 3-task eval. The new progress table is the check for it; whether it holds after 20 prompts is unproven.
+
+Round 5b: `run_behavior.py` takes `input.followups` (later prompts resume the same session; cost = the session's
+final running total). t19 long task list, 3 prompts, money + authorization task in the third: master 8/10 (2 runs,
+R3 progress table missing tier/risk/verifier columns), branch 10/10 (2 runs); $3.73 for 4 runs. Every run, master
+included, flagged T5 and dispatched `verifier` in the third prompt. Two attempts (t18, t19) have not reproduced the
+real-session gap; the remaining difference is distance: real sessions ran 2,000-7,000 events after the one skill
+load, evals a few hundred. Compaction is not it (403884d5 never compacted). Stopped here; options in the PR.
