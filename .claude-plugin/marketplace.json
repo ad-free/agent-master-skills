@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "agent-master-skills",
+  "owner": { "name": "adfree", "url": "https://github.com/ad-free" },
+  "metadata": {
+    "description": "Skills for AI coding agents — composable, disciplined, evidence-based. 19 skills and 3 review/verify agents.",
+    "version": "2.2.0"
+  },
+  "plugins": [
+    {
+      "name": "agent-master-skills",
+      "description": "Full skill library for AI coding agents — dev-craft, ui-craft, verification gates, parallel orchestration, and more.",
+      "source": "./",
+      "category": "engineering"
+    }
+  ]
+}

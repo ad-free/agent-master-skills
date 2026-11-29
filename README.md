@@ -147,6 +147,17 @@ also approves later edits to the `Makefile` (mind checked-out outside PRs). Need
   "command": "bash ~/.local/share/agent-master-skills-live/tools/hooks/stop-gate.sh" } ] } ] }
 ```
 
+**Option C: Claude Code plugin**
+
+```
+/plugin marketplace add ad-free/agent-master-skills
+/plugin install agent-master-skills@agent-master-skills
+```
+
+Skills and agents are then namespaced (`agent-master-skills:dev-craft`) and update with `/plugin update`, not on
+every merge to master. Don't combine it with Option A, or every skill loads twice. The Stop gate isn't bundled; add
+it as above if you want it.
+
 **Option B: installer CLI (per project, or Cursor/Codex)**
 
 ```bash

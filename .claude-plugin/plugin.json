@@ -1,0 +1,10 @@
+{
+  "name": "agent-master-skills",
+  "version": "2.2.0",
+  "description": "Skills for AI coding agents — composable, disciplined, evidence-based.",
+  "author": { "name": "adfree", "url": "https://github.com/ad-free" },
+  "repository": "https://github.com/ad-free/agent-master-skills",
+  "license": "MIT",
+  "keywords": ["engineering", "frontend", "quality", "review", "testing", "documentation", "devops", "context"],
+  "agents": ["./agents/code-reviewer.md", "./agents/verifier.md", "./agents/ui-verifier.md"]
+}

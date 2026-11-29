@@ -73,7 +73,7 @@ Install step (yours, or mine with approval, since it touches `~/.claude`): repla
 
 ## Phase 2: prune and reconcile skills (after D2 to D6)
 
-Files: `skills/*`, `skills/_archive/`, `AGENTS-TOOLS.md`, `skills/dev-craft/SKILL.md`, `marketplace.json`,
+Files: `skills/*`, `skills/_archive/`, `AGENTS-TOOLS.md`, `skills/dev-craft/SKILL.md`, `.claude-plugin/marketplace.json`,
 `plugin.yaml`, `skills/SHARED.md`.
 
 1. Move archived skills to `skills/_archive/` (git mv, nothing deleted).
@@ -84,7 +84,7 @@ Files: `skills/*`, `skills/_archive/`, `AGENTS-TOOLS.md`, `skills/dev-craft/SKIL
 4. `AGENTS-TOOLS.md` routing table: every skill named there must exist and be enabled.
 5. Frontmatter sweep on the remaining skills: drop `triggers`, `preamble-tier`, `preferred-model`; move `version`
    under `metadata`; remove `allowed-tools` unless pre-approval is intended. Update `validate_skills.py` to match.
-6. `marketplace.json`, `plugin.yaml`, `SHARED.md` list only live skills.
+6. `.claude-plugin/marketplace.json`, `plugin.yaml`, `SHARED.md` list only live skills.
 7. D4 settings change: remove the re-enabled skills from `skillOverrides` (in `~/.claude/settings.json`, needs
    your approval).
 
