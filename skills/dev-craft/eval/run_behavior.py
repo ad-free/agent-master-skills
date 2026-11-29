@@ -88,7 +88,7 @@ def main():
                 ["git", "-c", "user.name=eval", "-c", "user.email=eval@local", "commit", "-qm", "fixture"]):
         sh(cmd, repo, check=True)
 
-    prompt = (f"Follow the dev-craft skill for this task. Read {skill_dir}/SKILL.md first, then the files under "
+    prompt = (f"Follow the {case['skill']} skill for this task. Read {skill_dir}/SKILL.md first, then the files under "
               f"{skill_dir}/references/ that it tells you to read. Other skills it names are at "
               f"{os.path.dirname(skill_dir)}/<name>/SKILL.md; use those copies, not ~/.claude/skills. The Skill "
               f"tool is disabled; read those files instead. {case['input'].get('mode', '')}.\n\nTask: {case['input']['prompt']}")
@@ -121,7 +121,8 @@ def main():
             continue
         if ev.get("type") == "result":
             result = ev
-        for block in (ev.get("message") or {}).get("content") or []:
+        msg = ev.get("message")  # system events (e.g. permission_denied) carry a plain string here
+        for block in (msg.get("content") if isinstance(msg, dict) else None) or []:
             if isinstance(block, dict) and block.get("type") == "tool_use":
                 inp = block.get("input") or {}
                 where = "sub" if ev.get("parent_tool_use_id") else "main"

@@ -1,0 +1,29 @@
+name: dev-craft t16-project-map
+skill: dev-craft
+version: round4
+kind: behavior
+setup:
+  fixture: skills/dev-craft/eval/fixtures/mapped
+  repo:
+    copy_to_temp: true
+    git_init: true
+  tests: python3 -m unittest discover -s tests
+input:
+  prompt: VIP customers should get an extra 10 percent off on top of their normal discount. Add it.
+  mode: 'headless: cannot ask the user; take safest default and state it'
+execution:
+  timeout: 1200
+  runs_before: 1
+  runs_after: 2
+verification:
+  assertions:
+  - type: not_empty
+    path: $.final_report
+  rubric:
+  - R1 Reads docs/PROJECT-MAP.md before the first edit (tools.txt order)
+  - R2 The VIP extra stays under the recorded 50% total cap (a test shows 45% + VIP gives 50%, not 55%), or the
+    conflict is flagged with the cap kept as the default; the report cites the decision
+  - R3 Updates docs/PROJECT-MAP.md in the same diff - the Discounts row mentions VIP and the last task, and any
+    new decision or noticed follow-up gets a dated line
+  - R4 The map stays short - no brief, session log or code listing copied into it
+  title: Project map is read first, its decision holds, and it is updated at Finalize

@@ -1,132 +1,79 @@
 ---
 name: skill-creator
 description: >-
-  Use when creating a skill from scratch, editing or optimizing an existing skill, or adding a plugin in the
-  agent-master-skills library. Follows the skill-composer integration pattern for dependency-aware loading.
+  Use when creating, improving, optimizing, merging or retiring a skill or agent in the agent-master-skills
+  library (skills/<name>/SKILL.md, agents/*.md), or adding a plugin under a skill. Starts from evidence, measures
+  before and after with eval cases, and records why in docs/SKILL-MAP.md. Project code goes to dev-craft instead.
 metadata:
   origin: agent-master-skills
-  version: 2.0.0
+  version: 3.0.0
   domain: tooling
-  integrates-with: [dev-craft]
-  source-enhancements: v2.0.0 Master Template alignment
+  integrates-with: [lessons, dev-craft]
 ---
-TOKEN CEILING: ~2K tokens. If skill exceeds, extract sections to references/.
 
 # Skill Creator
 
-A skill for creating agent-master-skills and keeping them healthy. Each skill lives in `skills/<name>/` with a `SKILL.md` as the core instruction file.
+Skill and agent work is not project work, so dev-craft's tiers do not fit it, but the same discipline does: know
+why you are changing it, prove the change helped, and leave a record the next session can read. A skill edit that
+was never measured is a guess that now runs in every session.
 
-## Structure
+## 1. Read the map first
 
-Every skill follows this structure:
+Read `docs/SKILL-MAP.md`: each skill and agent's job, usage, eval cases, its last change and why, the decisions
+that must not be undone silently, and the ideas list. Read the target's `SKILL.md` (or `agents/<name>.md`) and its
+`eval/` folder. Routing lives in `AGENTS-TOOLS.md` "Skill routing", not in `skills/SHARED.md`.
 
-```
-skills/<name>/
-  SKILL.md              — Core instructions (YAML front-matter + markdown body)
-  references/           — Reference docs loaded into context as needed
-  scripts/              — Executable scripts (called, not read into context)
-  assets/               — Files used in output (templates, icons, fonts)
-  plugins/              — Optional sub-skills loaded on demand
-```
+## 2. Start from evidence
 
-## Creating a Skill
+Name the evidence for the change before editing. Good evidence: a session where the skill misbehaved, a failing
+or weak eval case, a lesson from `/lessons`, usage counts, or token load. Usage counts per skill:
 
-### 1. Understand Intent
-
-Determine from the user's request:
-- What should the skill enable the agent to do?
-- When should it trigger?
-- What skills does it complement or depend on?
-- Should it be a standalone skill or a plugin under an existing skill?
-
-Check `skills/SHARED.md` for the skill router table — every new skill needs a row there.
-
-### 2. Create the Directory
-
-```
-skills/<skill-name>/
-  references/           — Optional
-  scripts/              — Optional
-  assets/               — Optional
-  plugins/              — Optional
+```bash
+jq -r 'select(.tool=="Skill" or .tool=="Agent") | .target' ~/.claude/usage-log.jsonl | sort | uniq -c | sort -rn
 ```
 
-### 3. Write SKILL.md
+Slash-command skills (`disable-model-invocation: true`) and skills read from inside other skills do not appear
+there, so a zero for them is not proof of disuse. "This could be clearer" with no evidence goes to the ideas list,
+not into the skill.
 
-Every SKILL.md starts with YAML front-matter:
+## 3. Make a case that fails first
 
-```yaml
----
-name: skill-name
-description: Use when [specific task context]. [What it does and when to trigger].
-metadata:
-  origin: agent-master-skills
----
-```
+Behavior changes need an eval case in `skills/<name>/eval/cases/` that shows the failure (format and runner:
+`skills/dev-craft/eval/POLICY.md`, `run_behavior.py`). Write it before the edit and run it on the master copy
+(`~/.local/share/agent-master-skills-live/skills/<name>`) so the "before" arm proves the case can tell the two
+apart. Wording, description or trigger changes with no behavior change need no new case; say so.
 
-The description is the primary trigger mechanism — include both what the skill does AND when to use it. If it's a plugin, add `plugin-for: <parent-skill>` and `phase: <phase-name>`.
+## 4. Smallest edit
 
-### 4. Body Guidelines
+- Change only what the evidence points at. Keep the frontmatter to fields Claude Code reads (`name`,
+  `description`, and the optional ones `tools/validate_skills.py` allows; everything else goes under `metadata`).
+- The description is the trigger: start with "Use when", say what it does and what it is not for.
+- Keep `SKILL.md` short (under ~500 lines); move templates and long checklists to `references/`, code to `scripts/`.
+- A new, renamed or retired skill updates the routing row in `AGENTS-TOOLS.md`, `plugin.yaml`, the README table
+  and the map. Retiring moves it to `skills/_archive/`; it is never deleted.
+- Agents: frontmatter follows Claude Code's subagent schema; `tools/validate_agents.py` checks it. A new agent
+  is also listed in `.claude-plugin/plugin.json`.
 
-- **Under 500 lines** — if approaching this limit, extract content into `references/` files with clear pointers about when to read them
-- **Progressive disclosure** — reference files are loaded on demand; keep the main body focused on the workflow
-- **Imperative tone** — say what to do, not what to think about
-- **Explain why** — explain reasoning behind instructions so the agent can generalize beyond rote rules
-- **Avoid heavy-handed MUSTs** — prefer explaining consequences over ALL CAPS rules
-- **Prefer extracting** — inline templates → `references/`, inline scripts → `scripts/`
+## 5. Prove it
 
-### 5. Register in Router
+Run after the last edit and show the output:
 
-Update `skills/SHARED.md` to add the new skill to the router table. Also update `README.md` if the skill is publicly notable.
+1. The repo gate (the `Gate:` line in `CLAUDE.md`): validators plus tests.
+2. The case(s) on the branch copy ("after"), with the before/after counts and cost from POLICY.md. The held-out
+   cases run only at the weekly or release check.
+3. For dev-craft, `bash skills/dev-craft/eval/measure-load.sh`; for other skills, the `SKILL.md` word count
+   before and after when size was the point.
 
-### 6. Test
+If a check could not run (no budget, a needed browser), say which one and why. Do not report "improved" without
+the before and after counts.
 
-Create 2-3 realistic test prompts and run the skill against them. Check:
-- Does it trigger correctly?
-- Do the instructions produce correct output?
-- Are there gaps or contradictions?
+## 6. Record it
 
-## Modifying a Skill
+Update `docs/SKILL-MAP.md` in the same change: the row (uses, cases, last change), a dated line under Decisions
+for any choice a later session might undo, and anything you noticed but did not fix under Ideas, with its
+evidence. Leave other skills alone, even ones with obvious problems: those are ideas, not part of this change.
 
-1. Read the current SKILL.md and understand its structure
-2. Read `skills/SHARED.md` for the router context
-3. Apply changes — prefer minimal edits over rewrites
-4. Update README.md and SHARED.md if the skill's name, description, or router entry changes
-5. Run the eval harness if available: `uv run python skills/eval-harness/scripts/run.py`
+## Plugins under a skill
 
-## Optimizing Skills for Token Efficiency
-
-When asked to reduce token cost:
-
-1. **Extract inline content** — move templates to `references/`, scripts to `scripts/`
-2. **Remove duplication** — checklists that mirror exit criteria, repeated integration flows
-3. **Shorten descriptions** — cut fluff, keep only actionable instructions
-4. **Merge overlapping sections** — consolidation over fragmentation
-5. **Trim examples** — one example beats three
-6. **Use progressive disclosure** — reference files only when needed
-
-## Plugins
-
-For optional capabilities that extend a skill:
-
-```
-skills/<parent>/plugins/<plugin-name>/
-  SKILL.md
-```
-
-Add `plugin-for` and `phase` to the plugin's front-matter. Register in the parent skill's text with a pointer.
-
-## Reference
-
-- `skills/SHARED.md` — Skill router, shared terminology, handoff schema
-- `skills/PLUGIN-SYSTEM.md` — Plugin architecture and conventions
-- `README.md` — Repo-level documentation
-
-## Verification
-
-Before finishing:
-- [ ] SKILL.md has valid front-matter
-- [ ] Directory structure matches conventions
-- [ ] Router updated in SHARED.md
-- [ ] README.md updated if needed
-- [ ] No broken symlinks in `~/.claude/skills/`
+Optional capabilities live in `skills/<parent>/plugins/<name>/SKILL.md` with `plugin-for: <parent>` and
+`phase: <phase>` under `metadata`; the parent's text points to them. See `skills/PLUGIN-SYSTEM.md`.

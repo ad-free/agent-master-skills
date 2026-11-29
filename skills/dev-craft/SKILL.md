@@ -50,7 +50,7 @@ condition the task hits (UI, schema, migration, risk flag, review).
 
 | Step | Do | Read now | Gate to leave |
 |---|---|---|---|
-| Frame | Restate task; read AGENTS.md (none, and no CLAUDE.md: read `references/project-agents-template.md` now, even on Standard: derive the gate, run it as a baseline, offer a draft), nearest similar feature, tests, stack versions; set scope + tier | `references/workflow.md` | Scope, tier, stack, gate known |
+| Frame | Restate task; read `docs/PROJECT-MAP.md` if present (decisions there stand unless the user changes them) and AGENTS.md (none, and no CLAUDE.md: read `references/project-agents-template.md` now, even on Standard: derive the gate, run it as a baseline, offer a draft), nearest similar feature, tests, stack versions; set scope + tier | `references/workflow.md` | Scope, tier, stack, gate known |
 | Challenge | Test the request against the repo and itself; findings tagged by basis; <=3 questions with defaults; <=3 proposals | `references/challenge.md` | Blocking questions answered; assumptions listed |
 | Brief | Task Brief: numbered `REQ-n`, each with a concrete example and `Source:` tag (a REQ that reads or writes data through an endpoint adds two failure examples: other user/role denied, invalid input rejected with the project's error, not a 500; check the neighbouring endpoints for the same rule and report any that miss it); `Invariants:` list; one line `Risk flag: <money, authorization, personal data, migration, contract, concurrency>` or `none` (flagged: `references/test-agent.md`) | `references/workflow.md`, `references/challenge.md` | User confirmed (Standard: shown, nothing risky open) |
 | Design (UI) | New screen or redesign: `fe-visual-loop` (real reference, picked by the user); tweak: 3 lines in the brief | `references/frontend-design.md` (+ `ui-patterns/<domain>.md`) | User picked reference and mock screenshots |
@@ -60,7 +60,7 @@ condition the task hits (UI, schema, migration, risk flag, review).
 | Implement | Failing test, minimal code, match conventions, lint, types, tests; stay in write scope | `references/build-protocol.md`, `idioms/README.md` | Slice proof passes |
 | Review | Review your own diff as a stranger would; try to break it | `references/review.md` | No open high-severity finding |
 | Verify | Run everything after the last edit; fill the Evidence table; UI changed: dispatch `ui-verifier` (screenshots stay out of this context); risk flag: dispatch `verifier` (a small diff is not a reason to skip it) | `references/verify.md` | Evidence table complete or gaps stated |
-| Finalize | Walk REQs, handoff per `AGENTS.md`, propose commit message (do not commit) | `references/verify.md` | Report matches what was done |
+| Finalize | Walk REQs; update `docs/PROJECT-MAP.md` (rows touched, new decisions, ideas noticed; create it on the first Standard/Large task); handoff per `AGENTS.md`, propose commit message (do not commit) | `references/verify.md`, `references/project-map.md` | Report matches what was done; map updated |
 
 Other entry points: **bug** (reproduce, failing test, root cause, fix), **refactor**, **investigate**, **test
 backfill**, **hunt** (bugs with no symptom yet), **review a diff**, **PR comments**: `references/workflow.md` §Modes and

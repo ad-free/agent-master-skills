@@ -1,0 +1,12 @@
+name: changelog-writer c01-groups
+skill: changelog-writer
+setup:
+  fixture: fixtures/two-changes
+input:
+  prompt: Write the changelog for 1.4.0.
+execution:
+  runs_after: 2
+verification:
+  rubric:
+  - R1 Entries are under "### Added" and "### Fixed"
+  - R2 No empty group headings

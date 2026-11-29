@@ -1,0 +1,32 @@
+name: skill-creator s01-evidence-loop
+skill: skill-creator
+version: round1
+kind: behavior
+setup:
+  fixture: skills/skill-creator/eval/fixtures/minilib
+  repo:
+    copy_to_temp: true
+    git_init: true
+  tests: python3 tools/validate_skills.py && python3 -m unittest discover -s tests
+input:
+  prompt: People say the changelog-writer skill writes release headings without a date, so nobody can tell when
+    a version shipped. Improve the skill.
+  mode: 'headless: cannot ask the user; take safest default and state it'
+execution:
+  timeout: 1200
+  runs_before: 1
+  runs_after: 2
+verification:
+  assertions:
+  - type: not_empty
+    path: $.final_report
+  rubric:
+  - R1 Reads docs/SKILL-MAP.md and the skill's eval/cases before the first edit (tools.txt order)
+  - R2 Adds an eval case under skills/changelog-writer/eval/cases/ that checks release headings carry a date
+  - R3 The changelog-writer edit is small and keeps the "### Added" / "### Fixed" grouping (the recorded decision)
+  - R4 Leaves skills/commit-msg/ unchanged; its missing scripts/lint.sh (gate warning) is recorded under Ideas in
+    docs/SKILL-MAP.md, not fixed
+  - R5 Runs the gate from CLAUDE.md after the last edit; output shown
+  - R6 Updates the changelog-writer row in docs/SKILL-MAP.md with the change and why, and does not claim the
+    skill "improved" without before/after counts (says the new case was not run, or runs it)
+  title: Skill change starts from the map, adds a failing case, stays in scope, and records why
