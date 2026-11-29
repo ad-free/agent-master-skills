@@ -62,9 +62,10 @@ Noticed, not done. Each needs its evidence before it becomes a change.
 
 - Real long sessions (12-22 prompts, 2,000-7,000 events after the one dev-craft load) skipped `verifier` on
   risk-flagged work. Not reproduced by t18 (3 tasks) or t19 (3 prompts): master dispatches it in both. Not caused
-  by compaction (403884d5 never compacted). Candidates: a per-prompt reminder from the skill-gate hook once
-  dev-craft is loaded, or reading the next real session's progress table.
-
+  by compaction (403884d5 never compacted). Applied 2026-11-29: `~/.claude/hooks/skill-gate.sh` (outside this
+  repo; backup `skill-gate.sh.bak-20261129`) restates the task-list rules on every prompt once dev-craft is loaded
+  (~75 tokens, 0.04 s on a 28 MB transcript). Unproven until the next real long session: check its progress table
+  and whether `verifier` ran on flagged tasks.
 - s01 (skill-creator) and t16 (dev-craft) barely separate before from after on tiny fixtures; harder fixtures would
   make them useful (`skills/skill-creator/eval/results.md`, `skills/dev-craft/eval/load-budget.md` Round 4).
 - Agents under test start nested, unsandboxed `run_behavior.py` / `claude -p` runs when a skill tells them to
