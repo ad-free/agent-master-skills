@@ -105,3 +105,10 @@ $3.31 total.
 
 Not reproduced: master dispatched `verifier` in both t18 runs, so the missing dispatch in real long sessions is not
 caught by a 3-task eval. The new progress table is the check for it; whether it holds after 20 prompts is unproven.
+
+Round 5b: `run_behavior.py` takes `input.followups` (later prompts resume the same session; cost = the session's
+final running total). t19 long task list, 3 prompts, money + authorization task in the third: master 8/10 (2 runs,
+R3 progress table missing tier/risk/verifier columns), branch 10/10 (2 runs); $3.73 for 4 runs. Every run, master
+included, flagged T5 and dispatched `verifier` in the third prompt. Two attempts (t18, t19) have not reproduced the
+real-session gap; the remaining difference is distance: real sessions ran 2,000-7,000 events after the one skill
+load, evals a few hundred. Compaction is not it (403884d5 never compacted). Stopped here; options in the PR.

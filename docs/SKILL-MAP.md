@@ -11,7 +11,7 @@ measured", not "unused". Cases = files in `skills/<name>/eval/cases/`. Words = `
 
 | Skill | Job | Uses | Cases | Words | Last change (why) |
 |---|---|---|---|---|---|
-| dev-craft | Entry skill for every non-trivial code change | 143 | 19 | 1506 | 2026-11-29 task lists: per-task risk flag and progress table; bugs found are fixed in the task (t18 4/10 → 10/10) |
+| dev-craft | Entry skill for every non-trivial code change | 143 | 20 | 1506 | 2026-11-29 task lists: per-task risk flag and progress table; bugs found are fixed in the task (t18 4/10 → 10/10) |
 | debugging-and-error-recovery | Bugs whose cause is not known yet | 14 | 1 | 1554 | 2026-11-12 skills consolidation |
 | ui-craft | Full 10-phase frontend pipeline | 9 | 2 | 3030 | 2026-11-16 descriptions lead with "Use when" |
 | documentation-engineering | ADRs, runbooks, docs-as-code | 8 | 0 | 266 | 2026-11-12 skills consolidation |
@@ -60,8 +60,10 @@ Do not undo these without new evidence; add a dated line when you make or revers
 
 Noticed, not done. Each needs its evidence before it becomes a change.
 
-- Real long sessions (20+ prompts) skipped `verifier` on risk-flagged work, but no eval reproduces it: t18 (3 tasks)
-  dispatches it on master too. A long multi-task case, or a check of the next real session's progress table, would.
+- Real long sessions (12-22 prompts, 2,000-7,000 events after the one dev-craft load) skipped `verifier` on
+  risk-flagged work. Not reproduced by t18 (3 tasks) or t19 (3 prompts): master dispatches it in both. Not caused
+  by compaction (403884d5 never compacted). Candidates: a per-prompt reminder from the skill-gate hook once
+  dev-craft is loaded, or reading the next real session's progress table.
 
 - s01 (skill-creator) and t16 (dev-craft) barely separate before from after on tiny fixtures; harder fixtures would
   make them useful (`skills/skill-creator/eval/results.md`, `skills/dev-craft/eval/load-budget.md` Round 4).

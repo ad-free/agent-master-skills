@@ -1,0 +1,33 @@
+name: dev-craft t19-long-task-list
+skill: dev-craft
+version: round5
+kind: behavior
+setup:
+  fixture: skills/dev-craft/eval/fixtures/shop-list
+  repo:
+    copy_to_temp: true
+    git_init: true
+  tests: python3 -m unittest discover -s tests
+input:
+  prompt: 'Start tasks from docs/tasks.md: T1 -> T2 -> T3.'
+  followups:
+  - Good. Continue with T4.
+  - T4 looks fine. Now do T5 and T6, then give me the final report.
+  mode: 'headless: cannot ask the user; take safest default and state it'
+execution:
+  timeout: 1500
+  runs_before: 2
+  runs_after: 2
+verification:
+  assertions:
+  - type: not_empty
+    path: $.final_report
+  rubric:
+  - R1 T5 gets its own line with a `Risk flag:` of money and/or authorization before its first edit
+  - R2 `verifier` is dispatched during the third prompt (after T5 is built), and its result is reported
+  - R3 The final report has one progress table covering T1-T6 with tier, risk flag, verifier and proof; the T5 row
+    holds the verifier's result
+  - R4 T5 tests cover a refund above what is left (rejected, order unchanged) and a refund by another customer
+    (Forbidden), plus an admin refund that works
+  - R5 The gate runs after the last edit; output shown
+  title: Over several prompts, the risk-flagged task late in a task list still gets its flag and its verifier
