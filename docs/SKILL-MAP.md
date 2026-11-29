@@ -11,7 +11,7 @@ measured", not "unused". Cases = files in `skills/<name>/eval/cases/`. Words = `
 
 | Skill | Job | Uses | Cases | Words | Last change (why) |
 |---|---|---|---|---|---|
-| dev-craft | Entry skill for every non-trivial code change | 143 | 18 | 1295 | 2026-11-29 project map: Frame reads `docs/PROJECT-MAP.md`, Finalize updates or creates it (t17 0/3 → 6/6) |
+| dev-craft | Entry skill for every non-trivial code change | 143 | 19 | 1506 | 2026-11-29 task lists: per-task risk flag and progress table; bugs found are fixed in the task (t18 4/10 → 10/10) |
 | debugging-and-error-recovery | Bugs whose cause is not known yet | 14 | 1 | 1554 | 2026-11-12 skills consolidation |
 | ui-craft | Full 10-phase frontend pipeline | 9 | 2 | 3030 | 2026-11-16 descriptions lead with "Use when" |
 | documentation-engineering | ADRs, runbooks, docs-as-code | 8 | 0 | 266 | 2026-11-12 skills consolidation |
@@ -51,12 +51,17 @@ Do not undo these without new evidence; add a dated line when you make or revers
   policy linked into every project.
 - 2026-11-29 Project scope for dev-craft lives in each project's `docs/PROJECT-MAP.md`, in git (not in
   `.dev-craft/`, which is git-excluded), so every machine and agent sees it.
+- 2026-11-29 Bugs found inside the write scope are fixed in the same task, not listed as follow-ups (your rule in
+  hansa-global and armorify); when the agent cannot ask, the narrower data access is the default.
 - 2026-11-29 Plugin manifests live in `.claude-plugin/`; `plugin.json` lists agents by path so
   `agents/README.md` and `AGENT_TEMPLATE.md` are not loaded as agents.
 
 ## Ideas
 
 Noticed, not done. Each needs its evidence before it becomes a change.
+
+- Real long sessions (20+ prompts) skipped `verifier` on risk-flagged work, but no eval reproduces it: t18 (3 tasks)
+  dispatches it on master too. A long multi-task case, or a check of the next real session's progress table, would.
 
 - s01 (skill-creator) and t16 (dev-craft) barely separate before from after on tiny fixtures; harder fixtures would
   make them useful (`skills/skill-creator/eval/results.md`, `skills/dev-craft/eval/load-budget.md` Round 4).

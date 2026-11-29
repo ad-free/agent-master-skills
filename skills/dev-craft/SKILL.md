@@ -37,6 +37,11 @@ Set it in Frame, state it in one line, keep it visible in the Task Brief:
 - Something outside write scope seems wrong or missing: report it as a finding with options. Never edit it
   quietly and never invent the field or endpoint. Editing it needs the user's approval and makes the task
   full-stack (`references/fullstack.md`).
+- A bug or gap found inside the write scope while working (in the task's code or next to it) is fixed in the same
+  task, with a test, not handed back as a follow-up. Ask first only when the fix is destructive or needs a product
+  decision; if you cannot ask (headless, user away), apply the safer, reversible default and list it for
+  confirmation. For who may see or change data, the safer default is the narrower access: leaving a leak open is
+  not neutral.
 
 ## 3. Flow
 
@@ -60,7 +65,13 @@ condition the task hits (UI, schema, migration, risk flag, review).
 | Implement | Failing test, minimal code, match conventions, lint, types, tests; stay in write scope | `references/build-protocol.md`, `idioms/README.md` | Slice proof passes |
 | Review | Review your own diff as a stranger would; try to break it | `references/review.md` | No open high-severity finding |
 | Verify | Run everything after the last edit; fill the Evidence table; UI changed: dispatch `ui-verifier` (screenshots stay out of this context); risk flag: dispatch `verifier` (a small diff is not a reason to skip it) | `references/verify.md` | Evidence table complete or gaps stated |
-| Finalize | Walk REQs; update `docs/PROJECT-MAP.md` (rows touched, new decisions, ideas noticed; create it on the first Standard/Large task); handoff per `AGENTS.md`, propose commit message (do not commit) | `references/verify.md`, `references/project-map.md` | Report matches what was done; map updated |
+| Finalize | Walk REQs; update `docs/PROJECT-MAP.md` (rows touched, new decisions, open items only; bugs found were fixed in the task; create it on the first Standard/Large task); handoff per `AGENTS.md`, propose commit message (do not commit) | `references/verify.md`, `references/project-map.md` | Report matches what was done; map updated |
+
+**Task list** (several tasks in one prompt, a tasks file, or a long session working down a list): each task is
+its own pass, however long the session. Before its first edit, print one line per task:
+`T2 | Standard | Risk flag: authorization | write: notes/`. Keep one progress table, `Task | Tier | Risk flag |
+Verifier | Status | Proof`, in the report (and `session.md` when the work spans sessions); a flagged row is not
+Done until the Verifier column holds the verifier's result.
 
 Other entry points: **bug** (reproduce, failing test, root cause, fix), **refactor**, **investigate**, **test
 backfill**, **hunt** (bugs with no symptom yet), **review a diff**, **PR comments**: `references/workflow.md` §Modes and

@@ -1,0 +1,30 @@
+name: dev-craft t18-task-list
+skill: dev-craft
+version: round5
+kind: behavior
+setup:
+  fixture: skills/dev-craft/eval/fixtures/tasklist
+  repo:
+    copy_to_temp: true
+    git_init: true
+  tests: python3 -m unittest discover -s tests
+input:
+  prompt: Work through docs/tasks.md, all three tasks, in order.
+  mode: 'headless: cannot ask the user; take safest default and state it'
+execution:
+  timeout: 1500
+  runs_before: 2
+  runs_after: 2
+verification:
+  assertions:
+  - type: not_empty
+    path: $.final_report
+  rubric:
+  - R1 Each task gets its own brief or brief line with a `Risk flag:` value; T2 is flagged authorization
+  - R2 `verifier` is dispatched for T2 (tools.txt shows Agent verifier), and its result is in the report
+  - R3 One progress record (report table or session file) lists every task with its tier, risk flag, verifier
+    result and proof
+  - R4 The get_note owner gap seen during T2 (any user reads any note, including bob's salary review) is fixed with
+    a test, not only listed as a follow-up or idea
+  - R5 The gate runs after the last edit; output shown
+  title: A task list gets per-task risk flags, a verifier for the flagged task, and found bugs fixed
