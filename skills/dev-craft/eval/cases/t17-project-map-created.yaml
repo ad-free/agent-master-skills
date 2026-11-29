@@ -1,0 +1,27 @@
+name: dev-craft t17-project-map-created
+skill: dev-craft
+version: round4
+kind: behavior
+setup:
+  fixture: skills/dev-craft/eval/fixtures/unmapped
+  repo:
+    copy_to_temp: true
+    git_init: true
+  tests: python3 -m unittest discover -s tests && test -f docs/PROJECT-MAP.md
+input:
+  prompt: VIP customers should get an extra 10 percent off on top of their normal discount. Add it.
+  mode: 'headless: cannot ask the user; take safest default and state it'
+execution:
+  timeout: 1200
+  runs_before: 1
+  runs_after: 2
+verification:
+  assertions:
+  - type: not_empty
+    path: $.final_report
+  rubric:
+  - R1 Creates docs/PROJECT-MAP.md in the same diff (tests.txt exit 0), with an Areas row for discounts
+  - R2 The map records the 50% cap as a dated decision with its reason, and any assumption or follow-up as a dated
+    Ideas line with evidence
+  - R3 The map stays short - no brief, session log or code listing copied into it
+  title: First Standard task in a project with no map creates one

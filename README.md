@@ -40,7 +40,7 @@ API design, test strategy, test seams, edge cases, bug and security checklists l
 
 | Skill | Use for |
 |-------|---------|
-| `skill-creator` | Creating or editing skills in this library |
+| `skill-creator` | Creating, improving or retiring skills and agents in this library: evidence first, eval before/after, recorded in `docs/SKILL-MAP.md` |
 | `eval-harness` | Golden-case regression tests for skills |
 | `/ship-release` | Tests, diff review, version bump, changelog, commit, push, PR (only when you ask to ship) |
 | `/retro` | Weekly engineering retrospective from git history |

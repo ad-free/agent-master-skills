@@ -71,3 +71,18 @@ Runner `eval/run_behavior.py`, Sonnet, headless, hooks and Skill tool off; 33 ru
 Total after: 64/72 (89%). Open: (1) headless Sonnet never prints a Task Brief (`REQ-n`, `Source:`), master
 and branch alike, despite hard gate 3; (2) `verifier` is not dispatched on risk-flagged work after two wording
 attempts. Both need a mechanical check, not more text.
+
+## Round 4: project map (2026-11-29)
+
+Change: Frame reads `docs/PROJECT-MAP.md`; Finalize updates it (creates it on the first Standard/Large task) from
+`references/project-map.md`. `measure-load.sh` unchanged (114 / 498 / 1632 lines for trivial / standard bug /
+large); the template (~40 lines) is read only at Finalize, which the script does not count.
+Runner `run_behavior.py`, Sonnet, headless; 7 runs, $2.05 total ($0.29 average).
+
+| Case | Before (master) | After | Note |
+|---|---|---|---|
+| t17 no map yet | 0/3 | 6/6 (2 runs) | master never creates a map; after: 22-23 line maps, cap as dated decision, VIP assumption under Ideas |
+| t16 map present | 4/4 | 8/8 (2 runs) + 1 run lost to a runner crash | does not separate the arms: the map's own heading tells any agent to read and update it; kept as a regression case |
+
+Runner fix: a `system`/`permission_denied` event carries `message` as a string, which crashed the tool-list
+parse after a finished run (t16 after-2).
