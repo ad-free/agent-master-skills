@@ -269,6 +269,6 @@ gh pr create \
 
 - Called by `shipper` agent
 - Uses `verification-before-completion` for gates
-- Uses `code-review-and-quality` for review
+- Uses the `code-reviewer` agent for review (brief plus a diff file)
 - Uses `verification-before-completion` for layered validation
 - Feeds `retro` with deployment metrics

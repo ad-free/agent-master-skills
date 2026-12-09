@@ -1,13 +1,13 @@
 # REVIEW — UI Multi-Axis Audit (Deep Reference)
 
 Deep reference for ui-craft `[6] REVIEW`. The main `SKILL.md` states the
-goal, invokes `code-review-and-quality` for backend axes, and points here for
+goal, dispatches the `code-reviewer` agent for backend axes, and points here for
 the UI-specific axes. Load this file only when executing the UI review pass so
 the 8 axes don't sit in context during earlier phases.
 
 ---
 
-**UI-Specific Review (in addition to code-review-and-quality):**
+**UI-Specific Review (in addition to the code-reviewer agent's pass):**
 
 Review entire diff across UI-specific axes:
 

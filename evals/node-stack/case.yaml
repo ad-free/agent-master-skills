@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: node-stack
+description: Same task as dev-craft t21, in the built-in eval format (a Node repo; the stack comes from the repo).
+context:
+  scaffold_script: scaffold.sh

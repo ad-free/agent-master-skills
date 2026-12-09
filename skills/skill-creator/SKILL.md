@@ -33,8 +33,13 @@ jq -r 'select(.tool=="Skill" or .tool=="Agent") | .target' ~/.claude/usage-log.j
 ```
 
 Slash-command skills (`disable-model-invocation: true`) and skills read from inside other skills do not appear
-there, so a zero for them is not proof of disuse. "This could be clearer" with no evidence goes to the ideas list,
+there, so a zero for them is not proof of disuse. What happens after a skill loads (verifier dispatched,
+reference files actually read, browser work in the main context) comes from `python3 tools/usage_report.py`. "This could be clearer" with no evidence goes to the ideas list,
 not into the skill.
+
+Evidence from one project shows a problem, not yet the fix. Before editing, say what the change does in a repo
+the user does not own (team, client, open source), on another stack, and in a non-web project. A rule that is
+only right for the project it came from belongs in that project's `AGENTS.md`, not in the skill.
 
 ## 3. Make a case that fails first
 

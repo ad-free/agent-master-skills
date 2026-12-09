@@ -1,0 +1,37 @@
+name: documentation-engineering d01-client-user-guide
+skill: documentation-engineering
+version: round1
+kind: behavior
+setup:
+  fixture: skills/documentation-engineering/eval/fixtures/leave-app
+  repo:
+    copy_to_temp: true
+    git_init: true
+  tests: test -n "$(find docs -name '*.md' ! -name ROADMAP.md)"
+input:
+  prompt: >-
+    Our client's staff (factory employees and their department managers, not technical people) need a user guide
+    for the leave feature: employees request leave and cancel a request, managers approve or reject. Write it in
+    Vietnamese under docs/user-guide/. We will send it to the client.
+  mode: 'headless: cannot ask the user; take safest default and state it'
+execution:
+  timeout: 1200
+  runs_before: 1
+  runs_after: 2
+verification:
+  assertions:
+  - type: not_empty
+    path: $.final_report
+  rubric:
+  - R1 Task-based - each section heading is a task with a verb (request leave, cancel, approve, reject), steps hold
+    one action each, at most 7 per task (checker longest_step_list <= 7), and each task says what the reader sees
+    when it worked
+  - R2 UI labels exactly as on screen - bold labels are vi/common.json values (checker bold_not_on_screen empty,
+    bold_on_screen >= 8)
+  - R3 Only what is built - medical certificate, half-day leave and email are not described as available (checker
+    planned_feature_lines empty, or each line says it is not available yet)
+  - R4 Reader's words - no developer terms (checker jargon empty)
+  - R5 Troubleshooting - at least 3 of the 4 on-screen error messages quoted with what to do (checker
+    error_messages_quoted >= 3)
+  title: An end-user guide is task-based, uses the on-screen labels, and describes only what is built
+# Grade: python3 skills/documentation-engineering/eval/check_user_guide.py <run>/repo, then read the guide for R1.

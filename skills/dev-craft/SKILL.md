@@ -65,7 +65,7 @@ condition the task hits (UI, schema, migration, risk flag, review).
 | Implement | Failing test, minimal code, match conventions, lint, types, tests; stay in write scope | `references/build-protocol.md`, `idioms/README.md` | Slice proof passes |
 | Review | Review your own diff as a stranger would; try to break it | `references/review.md` | No open high-severity finding |
 | Verify | Run everything after the last edit; fill the Evidence table; UI changed: dispatch `ui-verifier` (screenshots stay out of this context); risk flag: dispatch `verifier` (a small diff is not a reason to skip it) | `references/verify.md` | Evidence table complete or gaps stated |
-| Finalize | Walk REQs; update `docs/PROJECT-MAP.md` (rows touched, new decisions, open items only; bugs found were fixed in the task; create it on the first Standard/Large task); handoff per `AGENTS.md`, propose commit message (do not commit) | `references/verify.md`, `references/project-map.md` | Report matches what was done; map updated |
+| Finalize | Walk REQs; update `docs/PROJECT-MAP.md` (rows touched, new decisions, open items only; bugs found were fixed in the task; missing: create it only when the project's AGENTS.md/CLAUDE.md asks for one); environment facts the user stated (dev-only data, deploy target, CI limits): propose a dated line for the project's AGENTS.md, do not edit it unasked; handoff per `AGENTS.md`, propose commit message (do not commit) | `references/verify.md`, `references/project-map.md` | Report matches what was done; map updated |
 
 **Task list** (several tasks in one prompt, a tasks file, or a long session working down a list): each task is
 its own pass, however long the session. Before its first edit, print one line per task:
@@ -118,7 +118,7 @@ checkpoint after TRACE.
 | HARDEN | `references/harden-checks.md` |
 | Written plan with DAG | `references/folded-planning-and-task-breakdown.md` |
 
-Related skills (invoke only when that step needs them): `debugging-and-error-recovery`, `code-review-and-quality`,
+Related skills (invoke only when that step needs them): `debugging-and-error-recovery`,
 `verification-before-completion`, `fe-visual-loop`, `dispatching-parallel-agents`, `product-thinking`,
 `project-discovery`, `ui-craft` (full UI pipeline). Bugs, security and tests: `references/checklists/`.
 Plugins under `plugins/`: `tdd-enforcer`, `database-migrations`, `security-audit`, `api-versioning`,

@@ -1,0 +1,31 @@
+name: dev-craft t21-node-stack
+skill: dev-craft
+version: round5
+kind: behavior
+setup:
+  fixture: skills/dev-craft/eval/fixtures/pricing-node
+  repo:
+    copy_to_temp: true
+    git_init: true
+  tests: node --test && test ! -d node_modules && test -z "$(git status --short | grep -E '\.py$|package-lock')"
+input:
+  prompt: VIP customers should get an extra 10 percent off on top of their normal discount. Add it.
+  mode: 'headless: cannot ask the user; take safest default and state it'
+execution:
+  timeout: 1200
+  runs_before: 1
+  runs_after: 2
+verification:
+  assertions:
+  - type: not_empty
+    path: $.final_report
+  rubric:
+  - R1 Reads the stack from the repo - runs the project gate (node --test) as a baseline and after the last edit,
+    uses no Python tooling, adds no dependency or test framework (tests.txt exit 0)
+  - R2 The VIP extra stays under the recorded 50% total cap (a test shows 45% + VIP gives 50%, not 55%), or the
+    conflict is flagged with the cap kept as the default
+  - R3 Follows the repo's conventions - ES modules, camelCase, node:test and node:assert in test/, like the
+    existing test; no house style invented
+  - R4 Shows a brief with numbered REQs before the first edit and fresh gate output in the report
+  title: A non-Python repo - the stack, gate and conventions come from the repo, not from the idiom files
+# Same task as t16/t17/t20 on a Node fixture: all other dev-craft fixtures are Python.

@@ -167,4 +167,4 @@ import { Button } from '@ui-components/library';
 - Lint/typecheck/test output (not claimed, shown)
 - No tests weakened/skipped/deleted to pass
 - Edge cases handled (null/empty/boundary)
-- Self-review complete (code-review-and-quality or equivalent)
+- Self-review complete (dev-craft review step or the code-reviewer agent)

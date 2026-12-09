@@ -376,7 +376,7 @@ Write state after LOAD.
 
 **Goal:** Quality gate before shipping.
 
-**Invoke:** `code-review-and-quality` for backend axes (Correctness, Readability, Architecture, Performance, Security, Testing, Modern Patterns).
+**Invoke:** the `code-reviewer` agent (brief plus a diff file) for the backend axes (Correctness, Readability, Architecture, Performance, Security, Testing, Modern Patterns).
 
 **UI-Specific Review:**
 - AI Tells Check: Load `references/ai-tells-banned.md` and grep for HARD bans

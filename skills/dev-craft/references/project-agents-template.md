@@ -1,6 +1,8 @@
 # No project AGENTS.md / CLAUDE.md
 
-Read when the repo root (and the folder you will edit) has neither file. The global rules still apply; what is
+Read when the repo root (and the folder you will edit) has neither file, or when the user asks to set the repo up
+for the skills (an existing AGENTS.md: add the missing facts as one block and leave the team's text as it is).
+The global rules still apply; what is
 missing are the project facts. Derive them, prove them, use them, then offer to save them. Never guess a
 command, and never block the user's task on writing this file.
 
@@ -33,6 +35,10 @@ Gate: `<one command that runs lint, types and tests; e.g. make check>`
 
 ## Rules
 - Never: <commands that touch production or shared data>
+- Environment: <data: dev-only or real>; <production: none yet or where>; <hosting: current target, and whether
+  code stays host-neutral>; <CI: limits, e.g. "no minutes left: run checks locally"> (the user's words, dated;
+  re-confirm a dated fact before it decides anything destructive)
+- Project map: `docs/PROJECT-MAP.md`, kept by dev-craft (remove this line to opt out)
 - Write scope defaults: <e.g. backend and frontend; infra read-only>
 - Conventions the linters do not enforce: <naming, layering, i18n keys, error format>
 - Done means: gate passes; UI changes checked at 1440 and 390 in every locale and role they touch

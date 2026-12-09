@@ -10,8 +10,8 @@ Seven always: correctness, security, tests, design, performance, readability, sc
 brief or write scope). Add when relevant: **boundary** (`fullstack.md` boundary checks), **UI**
 (`checklists/ui.md`), **schema** (`data-modeling.md`). Bug classes: `checklists/bugs.md`.
 Security: `checklists/security.md` (deep pass: `harden-checks.md`). Test quality: `checklists/testing.md`.
-If the named skill is available use it and skip the inline file. Full eight-axis scoring:
-`code-review-and-quality`. Do not restate checklist content here.
+If the named skill is available use it and skip the inline file. Independent read: the `code-reviewer` agent
+(brief plus a diff file). Do not restate checklist content here.
 
 ## Try to break it
 

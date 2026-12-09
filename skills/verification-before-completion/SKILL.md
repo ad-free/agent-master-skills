@@ -9,7 +9,7 @@ metadata:
   origin: agent-master-skills
   version: 2.1.0
   domain: quality-safety
-  integrates-with: [dev-craft, debugging-and-error-recovery, code-review-and-quality, ship]
+  integrates-with: [dev-craft, debugging-and-error-recovery, ship-release]
 ---
 TOKEN CEILING: ~5K tokens. If skill exceeds, extract sections to references/.
 
