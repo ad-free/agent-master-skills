@@ -1,9 +1,10 @@
 ---
 name: dev-craft
 description: >-
-  Use when doing non-trivial coding work: building or changing features, fixing bugs, refactors and cleanup,
-  migrations, schema/API/UI changes, architecture choices, reviewing a diff or PR comments, resuming earlier
-  work. Skip typos, one-line edits, trivial config, quick questions, and throwaway scripts.
+  Use when changing what code does: building or changing features, fixing bugs (small ones too), refactors
+  and cleanup, migrations, schema/API/UI changes, architecture choices, reviewing a diff or PR comments,
+  resuming earlier work. Small changes take its short path, so size is not a reason to skip it. Skip questions,
+  explanations, comments, typos and renames that change no behaviour, and throwaway scripts.
 metadata:
   version: 4.0.0
 ---

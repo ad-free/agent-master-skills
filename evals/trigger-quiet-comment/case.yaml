@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: trigger-quiet-comment
+description: Near-miss - touches the code (or matches a routing word) but needs no workflow; dev-craft should stay quiet.
+context:
+  scaffold_script: scaffold.sh
