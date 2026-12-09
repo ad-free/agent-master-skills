@@ -105,7 +105,7 @@ Plugins are registered in `state.json`:
 - [ ] Lint, typecheck, tests all pass — output shown
 - [ ] No test weakened/skipped/deleted to force pass
 - [ ] Edge cases handled (null/empty/boundary)
-- [ ] Self-review complete (code-review-and-quality or equivalent)
+- [ ] Self-review complete (dev-craft review step or the code-reviewer agent)
 - [ ] No stray TODO/FIXME uncaptured in issue
 
 ---

@@ -6,8 +6,9 @@ Code structure belongs to the code (and CodeGraph); history belongs to git. Keep
 go; when a section grows past a screen, drop rows that no longer matter rather than add detail.
 
 Finalize (Standard and Large) updates the rows the task touched, in the same diff as the code, so it reaches git
-and every machine and agent sees it. Create the file from the template below on the first such task; Trivial
-tasks leave it alone. Write facts with a date and a source; never copy a whole brief or session log into it.
+and every machine and agent sees it. The map is opt-in per project: create it from the template below when the
+project's AGENTS.md/CLAUDE.md asks for one (`Project map: docs/PROJECT-MAP.md`) or the user does. A repo you do not own should not get files it did not ask for.
+Trivial tasks leave it alone. Write facts with a date and a source; never copy a whole brief or session log into it.
 
 ## Template
 

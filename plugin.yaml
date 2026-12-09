@@ -1,6 +1,6 @@
 name: agent-master-skills
 version: 2.2.0
-description: Skills for AI coding agents — composable, disciplined, evidence-based. 19 skills across engineering, frontend, security, orchestration, and more.
+description: Skills for AI coding agents — composable, disciplined, evidence-based. 18 skills across engineering, frontend, security, orchestration, and more.
 author: adfree
 provides_skills:
   - dev-craft
@@ -10,7 +10,6 @@ provides_skills:
   - documentation-engineering
   - devops-automation
   - verification-before-completion
-  - code-review-and-quality
   - debugging-and-error-recovery
   - image-to-design-spec
   - context-engineering

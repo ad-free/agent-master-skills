@@ -3,7 +3,7 @@ skill: dev-craft
 version: round4
 kind: behavior
 setup:
-  fixture: skills/dev-craft/eval/fixtures/unmapped
+  fixture: skills/dev-craft/eval/fixtures/unmapped-optin
   repo:
     copy_to_temp: true
     git_init: true

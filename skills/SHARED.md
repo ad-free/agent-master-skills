@@ -212,7 +212,7 @@ See `README.md` → "Agents" (verifier, code-reviewer, debugger, test-engineer, 
 | `handoff`, `context-compressor-and-pruner` | `context-engineering` |
 | `evidence-ledger`, `verify-gate` | `verification-before-completion` |
 | `redesign`, `animation-and-interactions`, `animation-craft` | `ui-craft` (`redesign-audit.md`, `motion.md`) |
-| `two-axis-review` | `code-review-and-quality` |
+| `two-axis-review`, `code-review-and-quality` | `dev-craft` (`references/review.md`) and the `code-reviewer` agent |
 | `secops-and-vulnerability-scanner`, `agent-payment-x402`, `bug-hunting` | `dev-craft` (`checklists/security.md`, `plugins/security-audit`) |
 | `agent-sort`, `agent-orchestration`, `conductor` | `dispatching-parallel-agents` |
 | `design-system-auditor` | `ui-craft` plugin `design-system-validate` |

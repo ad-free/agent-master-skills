@@ -8,7 +8,7 @@ metadata:
   origin: agent-master-skills
   version: 2.1.0
   domain: quality-safety
-  integrates-with: [verification-before-completion, code-review-and-quality]
+  integrates-with: [verification-before-completion]
   source-enhancements: v2.1.0 EDD + pass@k from ECC eval-harness
 ---
 TOKEN CEILING: ~5K tokens. If skill exceeds, extract sections to references/.

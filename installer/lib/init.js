@@ -12,7 +12,7 @@ const TEMPLATES = {
     agents: ['verifier'],
   },
   fullstack: {
-    skills: ['dev-craft', 'ui-craft', 'verification-before-completion', 'debugging-and-error-recovery', 'code-review-and-quality'],
+    skills: ['dev-craft', 'ui-craft', 'verification-before-completion', 'debugging-and-error-recovery'],
     agents: ['verifier', 'code-reviewer', 'ui-verifier'],
   },
   frontend: {
@@ -117,8 +117,8 @@ Project-level agent instructions. Extend the user-level \`AGENTS.md\` if one exi
 | Spec files (xlsx/csv/md/pdf) | project-discovery | then dev-craft |
 | Feature, bug, refactor, migration, schema/API change | dev-craft | debugging-and-error-recovery (cause unknown) |
 | Frontend / UI pipeline, redesign, motion | ui-craft | fe-visual-loop, image-to-design-spec, accessibility |
-| Review code | code-review-and-quality | — |
-| Security audit | dev-craft (plugins/security-audit) | code-review-and-quality |
+| Review a diff or PR comments | dev-craft (review mode) | code-reviewer agent |
+| Security audit | dev-craft (plugins/security-audit) | code-reviewer agent |
 | Completion check outside dev-craft | verification-before-completion | — |
 | Long session, handoff, resume | context-engineering | — |
 | Independent tasks in parallel | dispatching-parallel-agents | — |

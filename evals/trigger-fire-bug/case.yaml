@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: trigger-fire-bug
+description: Real-behaviour trigger check - dev-craft should load on this request.
+context:
+  scaffold_script: scaffold.sh

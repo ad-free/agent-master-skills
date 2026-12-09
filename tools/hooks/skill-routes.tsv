@@ -1,0 +1,6 @@
+task-[0-9]+|\b(start|work on|implement|build|add|extend|resume)\b	dev-craft
+\b(bug|fix|failing|fails|broken|regression)\b	dev-craft
+\brefactor|clean ?up|dead code\b	dev-craft
+\b(migration|alembic|schema|new column|add column)\b	dev-craft
+\b(hunt|hunting|backfill|test coverage|(write|missing) (e2e |unit )?tests?|e2e (suite|tests?))\b	dev-craft
+\b(review (this|the|my|our)|code review|pr comments?)\b	dev-craft

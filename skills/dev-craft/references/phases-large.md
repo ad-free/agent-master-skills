@@ -118,8 +118,8 @@ the contract and does not invent endpoints.
 **Exit:** all relevant suites pass and contract conformance holds.
 
 ## REVIEW
-1. Review the full diff per `review.md` (axes, try-to-break-it, findings format); add `code-review-and-quality`
-   and, for security-critical code, `plugins/security-audit`.
+1. Review the full diff per `review.md` (axes, try-to-break-it, findings format); dispatch the `code-reviewer`
+   agent with the brief and a diff file and, for security-critical code, `plugins/security-audit`.
 2. Run the lint gate from `lint-rules.md`. Cryptic-name hits and listed rule violations fail the gate.
 3. Categorize findings (Critical / Optional) and fix everything Critical.
 4. Requirements reality-check: for each P1 row in the matrix, confirm the built code satisfies it, with

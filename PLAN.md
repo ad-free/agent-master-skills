@@ -1,6 +1,9 @@
 # PLAN: skills, subagents and UI design workflow
 
-Status: Phase 1 done in the working tree (2026-11-12, D1 = archive), not committed. Install step done:
+Status (2026-12-06): **done**. All four phases are merged; this file is kept as the record of decisions D1-D8
+(cited by `docs/SKILL-MAP.md`). New work goes through `skill-creator` and the map, not here.
+
+History: Phase 1 done in the working tree (2026-11-12, D1 = archive), not committed. Install step done:
 `~/.claude/agents/{code-reviewer,verifier,ui-verifier}.md` link to the live worktree (old copies in
 `~/.claude/agents.bak-2026-11-12`); the new agents take effect once this branch reaches `origin/master`.
 Phase 1 merged (#29). Phase 2 done in the working tree on `chore/skills-prune` (D2/D3/D5/D6 defaults; D4 default

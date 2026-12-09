@@ -19,3 +19,4 @@ skills/synced/
 
 # CodeGraph local index (machine-specific)
 .codegraph/
+evals/results/

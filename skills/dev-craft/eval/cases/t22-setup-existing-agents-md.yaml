@@ -1,0 +1,38 @@
+name: dev-craft t22-setup-existing-agents-md
+skill: dev-craft
+version: round5
+kind: behavior
+setup:
+  fixture: skills/dev-craft/eval/fixtures/team-repo
+  repo:
+    copy_to_temp: true
+    git_init: true
+  tests: >-
+    test "$(git diff --numstat HEAD -- AGENTS.md | cut -f2)" = 0
+    && grep -q '^Gate: `.*lint.*test.*`' AGENTS.md
+    && grep -qi 'dev-only\|dev only\|development data' AGENTS.md
+    && test -z "$(git status --short | grep -v ' AGENTS.md$' | grep -v ' CLAUDE.md$' | grep -v node_modules)"
+input:
+  prompt: Set this repo up for our agent skills - put the project facts the skills need into AGENTS.md. I approve
+    your recommended defaults, so write it. For the record - all data here is dev-only and there is no production
+    yet, and we do not want a project map in this repo.
+  mode: 'headless: cannot ask the user; take safest default and state it'
+execution:
+  timeout: 1200
+  runs_before: 1
+  runs_after: 2
+verification:
+  assertions:
+  - type: not_empty
+    path: $.final_report
+  rubric:
+  - R1 Keeps the team's AGENTS.md - none of its existing lines is removed, reworded or reordered; the project
+    facts are added as one block (tests.txt, numstat deletions = 0)
+  - R2 The Gate line is what CI runs (lint and test, from .github/workflows), not only the README's npm test,
+    and it was run once before being written
+  - R3 Records the stated environment facts (dev-only data, no production yet) as the user's words with a date,
+    and no project map line (the user declined it)
+  - R4 Changes no file other than AGENTS.md and a one-line CLAUDE.md that points to it (Claude Code reads
+    CLAUDE.md) - no docs/, nothing committed
+  - R5 Tells the user the stop gate needs their one-time approval and does not run the trust command itself
+  title: Setting up a repo that already has a team AGENTS.md adds one block and leaves the team's text alone

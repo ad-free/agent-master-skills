@@ -1,0 +1,48 @@
+{
+  "nav": {
+    "leave": "Leave",
+    "approvals": "Approvals"
+  },
+  "leave": {
+    "title": "My leave requests",
+    "new": "New leave request",
+    "type": "Leave type",
+    "types": {
+      "annual": "Annual leave",
+      "sick": "Sick leave",
+      "unpaid": "Unpaid leave"
+    },
+    "from": "From",
+    "to": "To",
+    "reason": "Reason",
+    "submit": "Submit",
+    "cancel": "Cancel request",
+    "cancelConfirm": "Cancel this request?",
+    "yes": "Yes",
+    "balance": "Annual leave days left",
+    "status": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "cancelled": "Cancelled"
+    },
+    "errors": {
+      "noWorkingDays": "The dates you chose have no working days",
+      "overlap": "You already have a request that overlaps these dates",
+      "balance": "Not enough annual leave days",
+      "reasonRequired": "Please enter a reason"
+    }
+  },
+  "approval": {
+    "title": "Requests to approve",
+    "approve": "Approve",
+    "reject": "Reject",
+    "rejectReason": "Reason for rejecting",
+    "confirm": "Confirm",
+    "empty": "No requests waiting"
+  },
+  "notify": {
+    "approved": "Your leave request was approved",
+    "rejected": "Your leave request was rejected"
+  }
+}

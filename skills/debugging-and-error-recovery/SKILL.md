@@ -19,7 +19,7 @@ TOKEN CEILING: ~2K tokens. If skill exceeds, extract sections to references/.
 
 - `dev-craft` — invokes this skill during TEST phase when suites fail
 - `verification-before-completion` — runs after fixes to confirm evidence
-- `code-review-and-quality` — validates that the fix does not introduce new issues
+- `code-reviewer` agent — checks that the fix does not introduce new issues
 
 ## When to Use
 

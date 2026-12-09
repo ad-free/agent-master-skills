@@ -7,7 +7,7 @@ load them too. Each skill is loaded on demand when its description matches the t
 
 ## Skills
 
-19 skills. Three (`ship-release`, `retro`, `lessons`) are user-invoked only (`/name`); the model never auto-loads them.
+18 skills. Three (`ship-release`, `retro`, `lessons`) are user-invoked only (`/name`); the model never auto-loads them.
 
 ### Entry points
 
@@ -26,7 +26,6 @@ load them too. Each skill is loaded on demand when its description matches the t
 | `image-to-design-spec` | Screenshot → tokens, layout, components |
 | `accessibility` | WCAG 2.2 AA design and audit |
 | `debugging-and-error-recovery` | Bugs whose cause is not yet known: hypotheses, root cause, regression proof |
-| `code-review-and-quality` | Eight-axis review with false-positive filtering |
 | `verification-before-completion` | Fresh-evidence gates; FRESH/STALE/MISSING grading; hash-chained evidence ledger |
 | `dispatching-parallel-agents` | Running independent tasks in parallel subagents |
 | `context-engineering` | Long sessions, handoff documents, resume, context pruning |
@@ -146,6 +145,24 @@ also approves later edits to the `Makefile` (mind checked-out outside PRs). Need
 "hooks": { "Stop": [ { "hooks": [ { "type": "command", "timeout": 600,
   "command": "bash ~/.local/share/agent-master-skills-live/tools/hooks/stop-gate.sh" } ] } ] }
 ```
+
+**Optional: the skill gate.** `tools/hooks/skill-gate.sh` matches each prompt against `skill-routes.tsv` and
+reminds the agent to load the skill (once dev-craft is loaded, it restates the task-list rules on every prompt).
+It blocks once per session: a code edit before a required skill is loaded, and the main session's first
+Playwright call (browser checks go to `ui-verifier`). A one-line reason and a retry go through. Review, research
+and explain prompts only get the reminder; `/tmp` and scratchpad files are never blocked. `SKILL_GATE=warn|off`
+softens or disables it. Add to the `hooks` object:
+
+```json
+"UserPromptSubmit": [ { "hooks": [ { "type": "command", "timeout": 5,
+  "command": "bash ~/.local/share/agent-master-skills-live/tools/hooks/skill-gate.sh prompt" } ] } ],
+"PreToolUse": [ { "matcher": "Edit|Write|MultiEdit|mcp__playwright__.*", "hooks": [ { "type": "command",
+  "timeout": 5, "command": "bash ~/.local/share/agent-master-skills-live/tools/hooks/skill-gate.sh edit" } ] } ]
+```
+
+**Real-session report.** `python3 tools/usage_report.py [--since YYYY-MM-DD]` reads your Claude Code transcripts
+and shows how the skills behave after they load: verifier dispatch rate in dev-craft sessions, reference files
+actually read, browser calls in the main context vs. subagents, sessions that ran out of context.
 
 **Option C: Claude Code plugin**
 

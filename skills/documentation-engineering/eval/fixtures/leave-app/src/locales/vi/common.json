@@ -1,0 +1,48 @@
+{
+  "nav": {
+    "leave": "Nghỉ phép",
+    "approvals": "Duyệt đơn"
+  },
+  "leave": {
+    "title": "Đơn nghỉ phép của tôi",
+    "new": "Tạo đơn nghỉ phép",
+    "type": "Loại nghỉ phép",
+    "types": {
+      "annual": "Phép năm",
+      "sick": "Nghỉ ốm",
+      "unpaid": "Nghỉ không lương"
+    },
+    "from": "Từ ngày",
+    "to": "Đến ngày",
+    "reason": "Lý do",
+    "submit": "Gửi đơn",
+    "cancel": "Hủy đơn",
+    "cancelConfirm": "Bạn có chắc muốn hủy đơn này?",
+    "yes": "Đồng ý",
+    "balance": "Số ngày phép năm còn lại",
+    "status": {
+      "pending": "Chờ duyệt",
+      "approved": "Đã duyệt",
+      "rejected": "Bị từ chối",
+      "cancelled": "Đã hủy"
+    },
+    "errors": {
+      "noWorkingDays": "Khoảng thời gian bạn chọn không có ngày làm việc",
+      "overlap": "Bạn đã có đơn nghỉ trùng với khoảng thời gian này",
+      "balance": "Không đủ ngày phép năm",
+      "reasonRequired": "Vui lòng nhập lý do"
+    }
+  },
+  "approval": {
+    "title": "Đơn chờ duyệt",
+    "approve": "Duyệt",
+    "reject": "Từ chối",
+    "rejectReason": "Lý do từ chối",
+    "confirm": "Xác nhận",
+    "empty": "Không có đơn nào chờ duyệt"
+  },
+  "notify": {
+    "approved": "Đơn nghỉ phép của bạn đã được duyệt",
+    "rejected": "Đơn nghỉ phép của bạn bị từ chối"
+  }
+}

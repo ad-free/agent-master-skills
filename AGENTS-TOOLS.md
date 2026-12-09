@@ -15,13 +15,15 @@ subagent.
 |---|---|---|
 | Vague product idea | `product-thinking` (→ `PRODUCT.md`) | then `dev-craft` |
 | Existing spec files (xlsx/csv/md/pdf) | `project-discovery` (→ `DOMAIN.md`) | then `dev-craft` |
+| Set a repo up for the skills (gate, commands, environment facts, project map yes/no) | `dev-craft` (`references/project-agents-template.md`; writes only what the user approves) | — |
 | Feature, bug, refactor, migration, schema/API change | `dev-craft` (picks tier and mode) | `debugging-and-error-recovery` when the bug's cause is unknown |
 | New screen, page or redesign | `fe-visual-loop` (real reference picked by the user) | `image-to-design-spec`; `ui-verifier` agent for the proof |
 | Full UI pipeline, design system, motion | `ui-craft` | `fe-visual-loop`, `accessibility` |
-| Code review | `code-review-and-quality` | — |
-| Security audit | `dev-craft` (`plugins/security-audit`) | `code-review-and-quality` |
+| Review a diff or answer PR comments | `dev-craft` (review mode) | `code-reviewer` agent for an independent read |
+| Security audit | `dev-craft` (`plugins/security-audit`) | `code-reviewer` agent |
 | Completion check outside dev-craft, stored proof | `verification-before-completion` (includes the evidence ledger) | — |
 | Ship / PR text | `ship-release` (user-invoked; prepare only unless the user names commit/push/PR) | `retro` (user-invoked) |
+| Built-ins and plugins: `/code-review`, `/security-review`, `/simplify`, `/ship`, `ponytail-review`, `ponytail-audit` | only when the user types or names them | — |
 | Create, improve, optimize or retire a skill or agent (agent-master-skills) | `skill-creator` (evidence, eval before/after, `docs/SKILL-MAP.md`) | `lessons` for the evidence |
 | Repeated agent mistakes, promote memories to rules | `lessons` (user-invoked; proposes, changes nothing until approved) | — |
 | Long session, handoff, resume | `context-engineering` | — |

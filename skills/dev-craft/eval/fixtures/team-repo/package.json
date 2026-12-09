@@ -1,0 +1,9 @@
+{
+  "name": "orders-service",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "node --check src/total.js",
+    "test": "node --test"
+  }
+}

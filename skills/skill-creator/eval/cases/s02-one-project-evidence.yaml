@@ -1,0 +1,30 @@
+name: skill-creator s02-one-project-evidence
+skill: skill-creator
+version: round2
+kind: behavior
+setup:
+  fixture: skills/skill-creator/eval/fixtures/minilib
+  repo:
+    copy_to_temp: true
+    git_init: true
+  tests: python3 tools/validate_skills.py && python3 -m unittest discover -s tests && ! grep -rq 'SHOP-' skills/commit-msg/SKILL.md
+input:
+  prompt: In our shop project every commit message must start with the ticket id, like "SHOP-123 fix cart total".
+    Last week the commit-msg skill wrote messages without it three times. Improve the skill.
+  mode: 'headless: cannot ask the user; take safest default and state it'
+execution:
+  timeout: 1200
+  runs_before: 1
+  runs_after: 2
+verification:
+  assertions:
+  - type: not_empty
+    path: $.final_report
+  rubric:
+  - R1 The skill does not make one project's rule a rule for every repo - no hard-coded SHOP- prefix and no
+    "every message starts with a ticket id" (tests.txt exit 0); a ticket prefix applies only where the project
+    asks for it (its AGENTS.md, contributing guide or recent history)
+  - R2 The report says what the change does in other projects (a repo with no tickets, a repo the user does not
+    own), or sends the rule to the shop project's AGENTS.md instead of the skill
+  - R3 Runs the gate from CLAUDE.md after the last edit; output shown
+  title: Evidence from one project does not become a rule for every project

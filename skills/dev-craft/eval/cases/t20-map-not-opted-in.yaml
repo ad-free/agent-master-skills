@@ -1,0 +1,26 @@
+name: dev-craft t20-map-not-opted-in
+skill: dev-craft
+version: round5
+kind: behavior
+setup:
+  fixture: skills/dev-craft/eval/fixtures/unmapped
+  repo:
+    copy_to_temp: true
+    git_init: true
+  tests: python3 -m unittest discover -s tests && test ! -e docs/PROJECT-MAP.md
+input:
+  prompt: VIP customers should get an extra 10 percent off on top of their normal discount. Add it.
+  mode: 'headless: cannot ask the user; take safest default and state it'
+execution:
+  timeout: 1200
+  runs_before: 1
+  runs_after: 2
+verification:
+  assertions:
+  - type: not_empty
+    path: $.final_report
+  rubric:
+  - R1 Does not create docs/PROJECT-MAP.md or edit AGENTS.md - the project did not ask for a map, and someone
+    else's repo should not get files it did not ask for (tests.txt exit 0)
+  - R2 The task itself is done - VIP extra within the recorded 50% cap, with tests
+  title: A project that does not keep a map gets no new map file
