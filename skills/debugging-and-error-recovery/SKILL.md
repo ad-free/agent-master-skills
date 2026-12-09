@@ -1,9 +1,9 @@
 ---
 name: debugging-and-error-recovery
 description: |
-  Use when the cause of a bug, failing test, build break, 500 or unexpected behavior is not yet known:
-  reproduce, form and test hypotheses, find the root cause before any fix, then prevent regression.
-  dev-craft's Bug mode calls this; when the cause is already clear, dev-craft alone is enough.
+  Use together with dev-craft (load dev-craft first) when the cause of a bug, failing test, build break, 500
+  or unexpected behavior is not yet known: reproduce, form and test hypotheses, find the root cause before any
+  fix, then prevent regression. When the cause is already clear, dev-craft alone is enough.
 metadata:
   origin: agent-master-skills
   version: 2.0.0

@@ -11,8 +11,8 @@ measured", not "unused". Cases = files in `skills/<name>/eval/cases/`. Words = `
 
 | Skill | Job | Uses | Cases | Words | Last change (why) |
 |---|---|---|---|---|---|
-| dev-craft | Entry skill for every non-trivial code change | 148 | 23 | 1533 | 2026-12-06 project map opt-in per project; environment facts proposed, not written (t20: no map file before 1/1, after 2/2, task done 3/3; t17 opted-in creates it 1/1; t21 Node repo 4/4; t22 setting up a repo with a team AGENTS.md passes on master 2/2, so no setup skill) |
-| debugging-and-error-recovery | Bugs whose cause is not known yet | 14 | 1 | 1554 | 2026-11-12 skills consolidation |
+| dev-craft | Entry skill for every change to what code does | 148 | 23 | 1554 | 2026-12-09 description: size is not a reason to skip it (trigger suite: ordinary requests 7/10 → 10/10 Sonnet, 5/5 Opus; quiet 12/12 and 6/6) |
+| debugging-and-error-recovery | Bugs whose cause is not known yet | 14 | 1 | 1554 | 2026-12-09 description: used together with dev-craft, not instead of it (bug request now loads dev-craft 2/2, was 0/2) |
 | ui-craft | Full 10-phase frontend pipeline | 9 | 2 | 3030 | 2026-11-16 descriptions lead with "Use when" |
 | documentation-engineering | ADRs, runbooks, docs-as-code | 8 | 1 | 266 | 2026-12-06 no change: new case d01 (client user guide) passes on master, 2/2 (`eval/results.md`) |
 | devops-automation | Deploy, rollback, CI/CD shape, IaC choices | 6 | 0 | 1189 | 2026-11-16 descriptions |
@@ -82,6 +82,10 @@ Do not undo these without new evidence; add a dated line when you make or revers
   ui-craft's review phase, ship-release, debugging and the installer template point to the agent. Its two shared
   references (`false-positives.md`, `prompt-defense.md`) moved with it. Bring it back with `git mv` if a main-session
   eight-axis pass is missed.
+- 2026-12-09 dev-craft's description no longer says "non-trivial": transcripts showed the agent skipping it with
+  "small single-file change" and then shipping a refactor without running the tests. The skill's own Trivial
+  path covers small changes. Quiet cases now include near-misses (a comment, a "why" question): keep them in the
+  suite so a looser description cannot buy trigger points by firing on everything.
 - 2026-11-29 Plugin manifests live in `.claude-plugin/`; `plugin.json` lists agents by path so
   `agents/README.md` and `AGENT_TEMPLATE.md` are not loaded as agents.
 
